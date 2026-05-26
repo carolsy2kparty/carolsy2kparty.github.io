@@ -199,12 +199,15 @@
   .confirmed-badge.yes   { border-color:#00ffaa; color:#00ffaa; background:#00ffaa10; }
   .confirmed-badge.maybe { border-color:#ffdd00; color:#ffdd00; background:#ffdd0010; }
   .confirmed-badge.no    { border-color:#ff5566; color:#ff5566; background:#ff556610; }
-  .add-guest-btn {
-    margin-top:8px; background:transparent; border:1px solid var(--lavender);
-    color:var(--lavender); font-family:'VT323',monospace; font-size:16px;
-    padding:4px 16px; cursor:pointer; letter-spacing:2px; transition:all .2s;
+  /* Save status */
+  #save-status {
+    font-size:13px; letter-spacing:2px; text-align:right;
+    padding:4px 0; min-height:20px; transition:opacity .4s;
+    color: var(--silver);
   }
-  .add-guest-btn:hover { background:var(--lavender); color:var(--bg); box-shadow:var(--glow-l); }
+  #save-status.saving  { color: var(--lavender); }
+  #save-status.saved   { color: #00ffaa; }
+  #save-status.error   { color: #ff5566; }
 
   /* GUESTBOOK */
   .guestbook-entries { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
@@ -425,43 +428,13 @@
     <div class="panel" id="guestlist-section">
       <div class="panel-titlebar"><span>🥂 LISTA DE INVITADOS</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
       <div class="panel-body">
+        <!-- Indicador de guardado -->
+        <div id="save-status"></div>
         <div style="max-height: 200px; overflow-y: scroll; display: block;">
           <table class="guest-table">
             <thead style="position: sticky; top: 0; background: black;"><tr><th>#</th><th>NOMBRE</th><th>BEBIDA 🍹</th><th>CONFIRMADO</th></tr></thead>
-            <tbody id="guestBody" style="max-height: 200px; overflow-y: auto;">
-              <tr><td>01</td><td><input type="text" value="Carol (la cumpleañera 👑)"></td><td><input type="text" value="Indias melón con limón"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>02</td><td><input type="text" value="Bairon"></td><td><input type="text" value="Roncola"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>03</td><td><input type="text" value="Caler"></td><td><input type="text" value="Roncola"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>04</td><td><input type="text" value="Daay"></td><td><input type="text" value="Indias melón con limón"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>05</td><td><input type="text" value="Mar"></td><td><input type="text" value="Awa"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>06</td><td><input type="text" value="Lapu El Grande"></td><td><input type="text" value="CERVEZA"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>07</td><td><input type="text" value="Lucía"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>08</td><td><input type="text" value="Sergio"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>09</td><td><input type="text" value="Paula"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>10</td><td><input type="text" value="Rulas"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>11</td><td><input type="text" value="Julio"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>12</td><td><input type="text" value="Raúl hacker"></td><td><input type="text" value="Vino tinto"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>13</td><td><input type="text" value="Raúl running"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>14</td><td><input type="text" value="Nico"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>15</td><td><input type="text" value="Mario Santos"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>16</td><td><input type="text" value="María Bradsaw"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>17</td><td><input type="text" value="Big"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>18</td><td><input type="text" value="Marta"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>19</td><td><input type="text" value="Leire"></td><td><input type="text" value="Gin Sprite"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>20</td><td><input type="text" value="Martin Self Indulgence"></td><td><input type="text" value="Cerveza"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>21</td><td><input type="text" value="Anebian"></td><td><input type="text" value="Gintonic"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>22</td><td><input type="text" value="Marcela"></td><td><input type="text" value="Gin Sprite"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>23</td><td><input type="text" value="Leonidas"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>24</td><td><input type="text" value="Esti"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>25</td><td><input type="text" value="Edi"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>26</td><td><input type="text" value="Edi's gf"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>27</td><td><input type="text" value="Iris"></td><td><input type="text" value="Indias melón con limón"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>28</td><td><input type="text" value="Kaikou92"></td><td><input type="text" value="Gintonic"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>29</td><td><input type="text" value="Tarka"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>30</td><td><input type="text" value="Oriana"></td><td><input type="text" value="Awa"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>31</td><td><input type="text" value="Anndrea"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-              <tr><td>32</td><td><input type="text" value="Alberto"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
-            </tbody>
+            <!-- Las filas se generan dinámicamente desde la API -->
+            <tbody id="guestBody"></tbody>
           </table>
         </div>
       </div>
@@ -498,7 +471,9 @@
 </footer>
 
 <script>
+// ─────────────────────────────────────────────
 // FLOATING STARS
+// ─────────────────────────────────────────────
 const sc = document.getElementById('stars-container');
 ['✦','★','✧','✩','✪','♥','✿','❋','✽','🌸'].forEach(() => {
   const sym = ['✦','★','✧','✩','✪','♥','✿','❋','✽'];
@@ -511,9 +486,11 @@ const sc = document.getElementById('stars-container');
   }
 });
 
+// ─────────────────────────────────────────────
 // COUNTDOWN — 30 mayo 2026 a las 20:00
+// ─────────────────────────────────────────────
 function updateCountdown() {
-  const target = new Date(2026, 4, 30, 20, 0, 0); // 4 = mayo (0-indexed)
+  const target = new Date(2026, 4, 30, 20, 0, 0);
   const diff = target - new Date();
   if (diff <= 0) {
     document.querySelector('.countdown-grid').style.display = 'none';
@@ -528,78 +505,168 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-
-
+// ─────────────────────────────────────────────
 // LIGHTBOX
+// ─────────────────────────────────────────────
 function openLightbox(src) {
   document.getElementById('lightbox-img').src = src;
   document.getElementById('lightbox').classList.add('active');
 }
-document.getElementById('lightbox-close').onclick = () => document.getElementById('lightbox').classList.remove('active');
-document.getElementById('lightbox').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('active'); };
+document.getElementById('lightbox-close').onclick = () =>
+  document.getElementById('lightbox').classList.remove('active');
+document.getElementById('lightbox').onclick = e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove('active');
+};
 
-
-
-// GUESTBOOK
+// ─────────────────────────────────────────────
+// API UNIFICADA: guestlist + guestbook
+// ─────────────────────────────────────────────
 (() => {
   const API_KEY  = "346e9459-7690-4fcf-8874-4801fb0cbaf1";
   const BASE_URL = "https://api.jsonstorage.net/v1/json/e5adf1ec-6105-4663-9031-1a7275e7afeb/5944749b-91b3-40c8-8075-cd67274dc907";
-  const url = () => `${BASE_URL}?apiKey=${API_KEY}`;
+  const apiUrl   = () => `${BASE_URL}?apiKey=${API_KEY}`;
 
-  const escapeHtml = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const BADGE_TEXT = { yes: '✓ SÍ', maybe: '? TAL VEZ', no: '✗ NO' };
 
+  // Estado en memoria (se hidrata desde la API al inicio)
+  let appData = { guestlist: [], guestbook: [] };
+
+  // ── Helpers ───────────────────────────────
+  const escapeHtml = s => String(s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const escapeAttr = s => String(s)
+    .replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+  // ── Indicador de guardado ─────────────────
+  let saveTimer = null;
+  const setStatus = (msg, cls) => {
+    const el = document.getElementById('save-status');
+    el.textContent = msg;
+    el.className = cls;
+    clearTimeout(saveTimer);
+    if (cls === 'saved') saveTimer = setTimeout(() => { el.textContent = ''; el.className = ''; }, 2500);
+  };
+
+  // ── API: leer ─────────────────────────────
+  const getData = async () => {
+    const res  = await fetch(apiUrl());
+    const data = await res.json();
+    // Migración automática: si el JSON antiguo era un array puro (solo guestbook)
+    if (Array.isArray(data)) {
+      return { guestlist: [], guestbook: data };
+    }
+    return {
+      guestlist: Array.isArray(data.guestlist) ? data.guestlist : [],
+      guestbook: Array.isArray(data.guestbook) ? data.guestbook : []
+    };
+  };
+
+  // ── API: guardar ──────────────────────────
+  const saveData = () =>
+    fetch(apiUrl(), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(appData)
+    });
+
+  // ── Guestlist: leer estado actual del DOM ─
+  const collectGuestlist = () =>
+    appData.guestlist.map((g, i) => ({
+      num:       g.num,
+      name:      document.querySelector(`#guestBody input[data-idx="${i}"][data-field="name"]`)?.value  ?? g.name,
+      drink:     document.querySelector(`#guestBody input[data-idx="${i}"][data-field="drink"]`)?.value ?? g.drink,
+      confirmed: g.confirmed
+    }));
+
+  // ── Guestlist: renderizar desde datos ─────
+  const renderGuestlist = (guests) => {
+    const tbody = document.getElementById('guestBody');
+    tbody.innerHTML = guests.map((g, i) => `
+      <tr>
+        <td>${escapeHtml(g.num)}</td>
+        <td><input type="text" value="${escapeAttr(g.name)}"  data-field="name"  data-idx="${i}"></td>
+        <td><input type="text" value="${escapeAttr(g.drink)}" data-field="drink" data-idx="${i}"></td>
+        <td><span class="confirmed-badge ${escapeAttr(g.confirmed)}">${escapeHtml(BADGE_TEXT[g.confirmed] ?? '✓ SÍ')}</span></td>
+      </tr>`
+    ).join('');
+
+    // Guardar cuando el usuario termina de editar un campo (on blur con cambio)
+    tbody.querySelectorAll('input').forEach(inp =>
+      inp.addEventListener('change', async () => {
+        appData.guestlist = collectGuestlist();
+        setStatus('✦ guardando...', 'saving');
+        try {
+          const res = await saveData();
+          setStatus(res.ok ? '✓ guardado' : '✗ error al guardar', res.ok ? 'saved' : 'error');
+        } catch {
+          setStatus('✗ error de red', 'error');
+        }
+      })
+    );
+  };
+
+  // ── Guestbook: construir entrada DOM ──────
   const buildEntry = ({ author, message, created_at }) => {
-    const d = new Date(created_at);
+    const d    = new Date(created_at);
     const date = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
-    const el = document.createElement('div');
+    const el   = document.createElement('div');
     el.className = 'gb-entry';
-    el.innerHTML = `<div class="gb-name">★ ${escapeHtml(author)}</div><div class="gb-msg">${escapeHtml(message)}</div><div class="gb-date">${date}</div>`;
+    el.innerHTML = `
+      <div class="gb-name">★ ${escapeHtml(author)}</div>
+      <div class="gb-msg">${escapeHtml(message)}</div>
+      <div class="gb-date">${date}</div>`;
     return el;
   };
 
-  const getMessages = async () => {
-    const res = await fetch(url());
-    const data = await res.json();
-    return Array.isArray(data) ? data : [];
-  };
-
-  const init = async () => {
-    try {
-      const messages = await getMessages();
-      const c = document.getElementById('gb-entries');
-      messages.slice().reverse().forEach(m => c.insertBefore(buildEntry(m), c.firstChild));
-    } catch {}
-  };
-
+  // ── Guestbook: enviar mensaje ─────────────
   window.submitGB = async () => {
     const n = document.getElementById('gb-name').value.trim();
     const m = document.getElementById('gb-msg').value.trim();
     if (!n || !m) { alert('¡Pon tu nombre y un mensaje! 💕'); return; }
 
     try {
-      const messages = await getMessages();
+      // Refrescar para no pisar cambios de otra sesión
+      appData = await getData();
+      // Conservar ediciones locales de la guestlist que aún no estén guardadas
+      appData.guestlist = collectGuestlist();
+
       const entry = { created_at: new Date().toISOString(), author: n, message: m };
-      messages.push(entry);
+      appData.guestbook.push(entry);
 
-      const res = await fetch(url(), {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(messages)
-      });
-
+      const res = await saveData();
       if (!res.ok) { alert('Error al guardar 😢'); return; }
 
       const c = document.getElementById('gb-entries');
       c.insertBefore(buildEntry(entry), c.firstChild);
       document.getElementById('gb-name').value = '';
       document.getElementById('gb-msg').value  = '';
-    } catch { alert('Error al guardar 😢'); }
+    } catch {
+      alert('Error al guardar 😢');
+    }
   };
 
-  init();
+  // ── Inicialización ────────────────────────
+  (async () => {
+    try {
+      appData = await getData();
+    } catch {
+      appData = { guestlist: [], guestbook: [] };
+    }
+
+    renderGuestlist(appData.guestlist);
+
+    const c = document.getElementById('gb-entries');
+    appData.guestbook
+      .slice()
+      .reverse()
+      .forEach(msg => c.insertBefore(buildEntry(msg), c.firstChild));
+  })();
+
 })();
 
+// ─────────────────────────────────────────────
 // SPARKLE
+// ─────────────────────────────────────────────
 document.addEventListener('click', e => {
   const sp = document.createElement('span');
   sp.className = 'sparkle-pop';
