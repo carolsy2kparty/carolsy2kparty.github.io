@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>★ Carol's Y2K Party ★</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hot:      #f02d8a;
+    --pink:     #f472b6;
+    --blush:    #f0c6db;
+    --lavender: #b8aee0;
+    --offwhite: #f5f0f8;
+    --bg:       #1a0828;
+    --panel:    #26103a;
+    --border:   #b8aee0;
+    --text:     #f0e6f8;
+    --silver:   #ccc0e0;
+    --glow-h:   0 0 8px #f02d8a, 0 0 20px #f02d8a88;
+    --glow-l:   0 0 8px #b8aee0, 0 0 18px #b8aee066;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 10% 0%, #3d0a5a55 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 100%, #5a0a3a44 0%, transparent 55%),
+      url("data:image/svg+xml,%3Csvg width='44' height='44' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='6' y='26' font-size='13' fill='%23b8aee018'%3E✦%3C/text%3E%3C/svg%3E");
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: var(--text);
+    min-height: 100vh;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ctext y='16' font-size='15'%3E🌸%3C/text%3E%3C/svg%3E") 10 10, auto;
+    overflow-x: hidden;
+  }
+
+  /* MARQUEE */
+  .marquee-bar {
+    background: linear-gradient(90deg, var(--hot), var(--pink), var(--lavender), var(--pink), var(--hot));
+    color: white;
+    font-size: 15px; padding: 3px 0; letter-spacing: 3px;
+    overflow: hidden; white-space: nowrap;
+    text-shadow: 1px 1px 0 #7a005588;
+  }
+
+  /* HEADER */
+  header { text-align:center; padding:16px 10px 8px; position:relative; }
+
+  .header-banner {
+    position: relative; width:100%; max-width:960px;
+    margin: 0 auto 12px; height:180px;
+    border: 2px solid var(--lavender); overflow:hidden;
+    background: linear-gradient(135deg, #2e0a44, #1a082e, #3a0a50);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: var(--glow-l), inset 0 0 40px #f02d8a18;
+    cursor:pointer; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .header-banner:hover { border-color:var(--pink); box-shadow:var(--glow-h); }
+  .header-banner img { width:100%; height:100%; object-fit:cover; display:none; }
+  .hb-placeholder {
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    color:var(--lavender); letter-spacing:3px; pointer-events:none;
+  }
+  .hb-placeholder .ph-icon { font-size:36px; opacity:0.6; }
+  .hb-placeholder .ph-text { font-size:15px; }
+  .hb-placeholder .ph-sub  { font-size:13px; color:var(--silver); opacity:0.7; }
+  #banner-input { display:none; }
+
+  .site-title {
+    font-family: 'Orbitron', sans-serif; font-weight:900;
+    font-size: clamp(22px, 5.5vw, 52px); letter-spacing:4px;
+    background: linear-gradient(90deg, var(--hot), var(--pink), var(--lavender), var(--pink), var(--hot));
+    background-size: 200% auto;
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    animation: gradShift 4s linear infinite, titlePulse 3s ease-in-out infinite;
+  }
+  @keyframes gradShift { to { background-position: 200% center; } }
+  @keyframes titlePulse {
+    0%,100% { filter: drop-shadow(0 0 6px #f02d8a88); }
+    50%      { filter: drop-shadow(0 0 18px #f02d8a) drop-shadow(0 0 30px #b8aee066); }
+  }
+  .site-subtitle {
+    font-size:20px; color:var(--lavender); letter-spacing:7px;
+    margin-top:4px; text-shadow:var(--glow-l);
+  }
+ /* NAV */
+  nav {
+    display:flex; flex-wrap:wrap; justify-content:center;
+    gap:5px; padding:8px 10px;
+    border-top:1px solid var(--lavender); border-bottom:1px solid var(--lavender);
+    margin:8px 0; background:linear-gradient(135deg,#26103a88,#1a082e88);
+  }
+  nav a {
+    font-size:17px; color:var(--lavender); text-decoration:none;
+    padding:2px 11px; border:1px solid var(--lavender);
+    background:#1a082e88; transition:all .18s; letter-spacing:2px;
+    text-shadow:var(--glow-l);
+  }
+  nav a:hover { background:var(--lavender); color:var(--bg); box-shadow:var(--glow-l); text-shadow:none; }
+
+  /* LAYOUT */
+  .wrapper {
+    max-width:1000px; margin:0 auto; padding:0 8px;
+    display:grid; grid-template-columns:220px 1fr; gap:8px;
+  }
+  .sidebar      { grid-column:1; display:flex; flex-direction:column; gap:8px; }
+  .main-content { grid-column:2; display:flex; flex-direction:column; gap:8px; }
+
+  /* PANEL */
+  .panel { border:2px solid var(--border); background:var(--panel); box-shadow:0 0 10px #b8aee020, inset 0 0 20px #f02d8a06; }
+  .panel-titlebar {
+    background:linear-gradient(90deg,var(--hot),#c0186e,#8a1090);
+    color:white; font-size:15px; padding:3px 8px;
+    display:flex; justify-content:space-between; align-items:center;
+    letter-spacing:2px; text-shadow:1px 1px 0 #60003088;
+  }
+  .win-btns { display:flex; gap:3px; }
+  .win-btns span {
+    display:inline-block; width:12px; height:12px;
+    border:1px solid #fff8; font-size:9px; line-height:11px;
+    text-align:center; cursor:pointer; font-family:sans-serif; color:white;
+  }
+  .panel-body { padding:10px; }
+  .panel-body p, .panel-body li { font-size:17px; line-height:1.5; }
+
+  /* COUNTDOWN */
+  #countdown-section .panel-body { text-align:center; padding:16px 10px; }
+  .countdown-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+  .cd-block { background:#1a082e88; border:1px solid var(--lavender); padding:8px 4px; text-align:center; }
+  .cd-num { font-family:'Orbitron',sans-serif; font-size:32px; font-weight:700; color:var(--pink); text-shadow:var(--glow-h); display:block; }
+  .cd-label { font-size:14px; color:var(--silver); letter-spacing:2px; }
+  #countdown-done { font-family:'Orbitron',sans-serif; font-size:22px; color:var(--hot); text-shadow:var(--glow-h); display:none; animation:titlePulse 1.5s infinite; }
+
+  /* INFO */
+  .info-item { border-left:3px solid var(--pink); padding-left:10px; margin-bottom:8px; }
+  .info-label { font-size:13px; color:var(--silver); letter-spacing:2px; display:block; margin-bottom:2px; }
+  .info-value { font-size:20px; color:var(--offwhite); text-shadow:0 0 6px var(--pink); }
+  .map-btn {
+    display:block; text-align:center; margin:8px 0 0; padding:6px;
+    background:linear-gradient(90deg,#3d0a5a,#6a0a7a);
+    border:1px solid var(--lavender); color:var(--lavender);
+    text-decoration:none; font-size:17px; letter-spacing:2px;
+    transition:all .2s; text-shadow:var(--glow-l);
+  }
+  .map-btn:hover { background:var(--lavender); color:var(--bg); box-shadow:var(--glow-l); text-shadow:none; }
+
+  /* DRESS CODE ESTILOS */
+  .style-card {
+    padding:7px 10px; border-left:3px solid var(--pink);
+    margin-bottom:6px; background:#1a082e66; transition:background .2s;
+  }
+  .style-card:hover { background:#f02d8a12; }
+  .style-name { color:var(--pink); font-size:18px; letter-spacing:2px; text-shadow:0 0 6px var(--pink); }
+  .style-desc { font-size:15px; color:var(--silver); margin-top:1px; }
+  .dress-finale {
+    margin-top:10px; text-align:center;
+    font-family:'Orbitron',sans-serif; font-size:11px;
+    color:var(--hot); letter-spacing:2px; text-shadow:var(--glow-h);
+    animation:titlePulse 2.5s ease-in-out infinite;
+  }
+
+  /* SCHEDULE */
+  .schedule-list { list-style:none; }
+  .schedule-list li { padding:7px 0; border-bottom:1px dashed #b8aee030; display:flex; gap:14px; align-items:flex-start; }
+  .sch-time { font-family:'Orbitron',sans-serif; font-size:13px; color:var(--pink); min-width:50px; text-shadow:var(--glow-h); }
+  .sch-event { font-size:18px; color:var(--text); }
+ /* SPOTIFY */
+  #spotify-section .panel-body { padding:10px; }
+  #spotify-section iframe { width:100%; display:block; border:1px solid var(--lavender); }
+
+  /* GALLERY */
+  .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .gallery-item { aspect-ratio:1; overflow:hidden; border:2px solid var(--lavender); cursor:pointer; transition:all .2s; }
+  .gallery-item:hover { box-shadow:var(--glow-l); transform:scale(1.02); border-color:var(--pink); }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; filter:saturate(1.1); transition:filter .3s; }
+  .gallery-item:hover img { filter:saturate(1.5) brightness(1.08); }
+
+  /* GUEST TABLE */
+  #guestlist-section .panel-body { overflow-x:auto; }
+  .guest-table { width:100%; border-collapse:collapse; font-size:16px; }
+  .guest-table th {
+    background:linear-gradient(90deg,var(--hot),#8a1090); color:white;
+    padding:6px 10px; text-align:left; font-size:15px;
+    letter-spacing:2px; text-shadow:1px 1px 0 #60003088;
+  }
+  .guest-table td { padding:5px 10px; border-bottom:1px solid #b8aee015; vertical-align:middle; color:var(--text); }
+  .guest-table tr:nth-child(even) td { background:#b8aee008; }
+  .guest-table tr:hover td { background:#f02d8a10; }
+  .guest-table input[type="text"] {
+    background:transparent; border:none; border-bottom:1px dashed var(--lavender);
+    color:var(--text); font-family:'VT323',monospace; font-size:16px;
+    width:100%; outline:none; padding:2px 4px;
+  }
+  .guest-table input:focus { border-bottom-color:var(--pink); background:#f02d8a10; }
+  .confirmed-badge { display:inline-block; padding:2px 8px; font-size:12px; font-family:'VT323',monospace; letter-spacing:1px; border:1px solid; }
+  .confirmed-badge.yes   { border-color:#00ffaa; color:#00ffaa; background:#00ffaa10; }
+  .confirmed-badge.maybe { border-color:#ffdd00; color:#ffdd00; background:#ffdd0010; }
+  .confirmed-badge.no    { border-color:#ff5566; color:#ff5566; background:#ff556610; }
+  .add-guest-btn {
+    margin-top:8px; background:transparent; border:1px solid var(--lavender);
+    color:var(--lavender); font-family:'VT323',monospace; font-size:16px;
+    padding:4px 16px; cursor:pointer; letter-spacing:2px; transition:all .2s;
+  }
+  .add-guest-btn:hover { background:var(--lavender); color:var(--bg); box-shadow:var(--glow-l); }
+
+  /* GUESTBOOK */
+  .guestbook-entries { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+  .gb-entry { border:1px solid #b8aee030; padding:8px 10px; background:#1a082e88; }
+  .gb-name { font-family:'Orbitron',sans-serif; font-size:12px; color:var(--pink); text-shadow:0 0 6px var(--pink); margin-bottom:3px; }
+  .gb-msg  { font-size:17px; color:var(--text); }
+  .gb-date { font-size:13px; color:var(--silver); margin-top:3px; }
+  .gb-form { display:flex; flex-direction:column; gap:6px; }
+  .gb-form input, .gb-form textarea {
+    background:#1a082e88; border:1px solid var(--lavender);
+    color:var(--text); font-family:'VT323',monospace; font-size:17px;
+    padding:6px 10px; outline:none; resize:none; transition:border-color .2s;
+  }
+  .gb-form input:focus, .gb-form textarea:focus { border-color:var(--pink); box-shadow:0 0 6px var(--pink); }
+  .gb-form button {
+    background:linear-gradient(90deg,var(--hot),#8a1090); border:none; color:white;
+    font-family:'VT323',monospace; font-size:18px; padding:6px 20px;
+    cursor:pointer; letter-spacing:2px; transition:all .2s; align-self:flex-start;
+    text-shadow:1px 1px 0 #60003088;
+  }
+  .gb-form button:hover { box-shadow:var(--glow-h); transform:translateY(-1px); }
+
+  /* UPDATE LOG */
+  .update-log { list-style:none; font-size:15px; }
+  .update-log li { padding:4px 0; border-bottom:1px dashed #b8aee020; display:flex; gap:8px; }
+  .upd-date { color:var(--pink); min-width:80px; font-size:14px; }
+
+  /* FOOTER */
+  footer { text-align:center; padding:16px; margin-top:10px; border-top:1px solid var(--lavender); font-size:15px; color:var(--silver); letter-spacing:2px; }
+  footer a { color:var(--pink); text-decoration:none; }
+ /* STARS */
+  .floating-stars { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:0; }
+  .star { position:absolute; color:var(--lavender); font-size:12px; opacity:0; animation:floatStar linear infinite; text-shadow:0 0 6px var(--lavender); }
+  @keyframes floatStar {
+    0%   { opacity:0; transform:translateY(0) rotate(0deg); }
+    10%  { opacity:0.6; }
+    90%  { opacity:0.3; }
+    100% { opacity:0; transform:translateY(-100vh) rotate(360deg); }
+  }
+  .wrapper, header, nav, footer { position:relative; z-index:1; }
+
+  /* LIGHTBOX */
+  #lightbox { display:none; position:fixed; inset:0; background:#0009; z-index:999; align-items:center; justify-content:center; }
+  #lightbox.active { display:flex; }
+  #lightbox img { max-width:90vw; max-height:85vh; border:3px solid var(--pink); box-shadow:var(--glow-h); }
+  #lightbox-close { position:absolute; top:20px; right:30px; color:var(--pink); font-size:36px; cursor:pointer; text-shadow:var(--glow-h); }
+
+  /* SPARKLE */
+  .sparkle-pop { position:fixed; pointer-events:none; z-index:9999; font-size:18px; animation:sparkleFade .8s forwards; color:var(--pink); text-shadow:var(--glow-h); }
+  @keyframes sparkleFade { 0% { opacity:1; transform:scale(1) translateY(0); } 100% { opacity:0; transform:scale(1.5) translateY(-40px); } }
+
+  /* RESPONSIVE */
+  @media (max-width:700px) {
+    .wrapper { grid-template-columns:1fr; }
+    .sidebar, .main-content { grid-column:1; }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .countdown-grid { grid-template-columns:repeat(2,1fr); }
+    .header-banner { height:120px; }
+  }
+
+  /* HEADER IMG */
+  #headerBannerImg { width: 100%; display: block; }
+</style>
+</head>
+<body>
+
+<div class="floating-stars" id="stars-container"></div>
+
+<div id="lightbox">
+  <span id="lightbox-close">✕</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<div class="marquee-bar">
+  <marquee behavior="scroll" direction="left" scrollamount="4">
+    ✦ CAROL'S Y2K PARTY ✦ 30 DE MAYO 2026 ✦ 20:00h ✦ LA GALERÍA · ZARAGOZA ✦ DRESS CODE: Y2K / 2000s ✦ ¡TE ESPERAMOS! ✦ CAROL'S Y2K PARTY ✦ 30 DE MAYO 2026 ✦ 20:00h ✦ LA GALERÍA · ZARAGOZA ✦ DRESS CODE: Y2K / 2000s ✦ ¡TE ESPERAMOS! ✦
+  </marquee>
+</div>
+
+<header>
+  <!-- Zona imagen de cabecera -->
+  <div>
+    <img id="headerBannerImg" src="https://img.freepik.com/vector-premium/banner-y2k-moda-ventana-computadora-retro-cursor-pixelado_685895-266.jpg" alt="Header">
+  </div>
+
+  <div class="site-title">✦ Carol's Y2K Party ✦</div>
+  <div class="site-subtitle">★ 30 · 05 · 2026 · ZARAGOZA ★</div>
+</header>
+
+<nav>
+  <a href="#info">[ INFO ]</a>
+  <a href="#countdown-section">[ COUNTDOWN ]</a>
+  <a href="#schedule-section">[ HORARIO ]</a>
+  <a href="#spotify-section">[ PLAYLIST ]</a>
+  <a href="#gallery-section">[ FOTOS ]</a>
+  <a href="#guestlist-section">[ INVITADOS ]</a>
+  <a href="#guestbook-section">[ GUESTBOOK ]</a>
+</nav>
+
+<div class="wrapper">
+
+  <aside class="sidebar">
+
+    <div class="panel" id="info">
+      <div class="panel-titlebar"><span>★ INFO ★</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="panel-body">
+        <div class="info-item"><span class="info-label">[ FECHA ]</span><span class="info-value">30 de mayo 2026</span></div>
+        <div class="info-item"><span class="info-label">[ HORA ]</span><span class="info-value">20:00 — 24:00h</span></div>
+        <div class="info-item"><span class="info-label">[ LUGAR ]</span><span class="info-value">La Galería</span></div>
+        <div class="info-item"><span class="info-label">[ DIRECCIÓN ]</span><span class="info-value" style="font-size:16px;">C. del Pino, 1<br>Casco Antiguo · Zgz</span></div>
+        <a class="map-btn" href="https://maps.google.com/?q=C.+del+Pino,+1,+Casco+Antiguo,+50003+Zaragoza" target="_blank">✦ VER EN MAPS ✦</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-titlebar"><span>✨ DRESS CODE ✨</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="panel-body">
+        <div style="font-size:13px; color:var(--silver); letter-spacing:2px; margin-bottom:8px;">ALGUNAS IDEAS...</div>
+        <div class="style-card">
+          <div class="style-name">💀 EMO / SCENE</div>
+          <div class="style-desc">Skinny jeans rotos, eyeliner, camiseta de banda, cadenas</div>
+        </div>
+        <div class="style-card">
+          <div class="style-name">🎀 BRATZ / GIRLY POP</div>
+          <div class="style-desc">Mini skirt, crop top, plataformas, glitter y rhinestones</div>
+        </div>
+        <div class="style-card">
+          <div class="style-name">🎤 RAPERO/A Y2K</div>
+          <div class="style-desc">Baggy jeans, crop hoodie, gorra ladeada, cadena de oro</div>
+        </div>
+        <div class="style-card">
+          <div class="style-name">🦋 TUMBLR GIRL</div>
+          <div class="style-desc">Camiseta oversized, mom jeans, flannel, doc martens</div>
+        </div>
+        <div class="style-card">
+          <div class="style-name">🌺 HANNAH MONTANA</div>
+          <div class="style-desc">Doble vida: pija de día + popstar de noche</div>
+        </div>
+        <div class="style-card">
+          <div class="style-name">💅 PIJA 2000s</div>
+          <div class="style-desc">Juicy Couture tracksuit, gafas, bolsito, pamela</div>
+        </div>
+        <div class="style-card">
+          <div class="style-name">🛹 SKATER</div>
+          <div class="style-desc">Cargo pants, Vans, hoodie, gorra snapback</div>
+        </div>
+        <div class="dress-finale">★ SORPRÉNDENOS CON TU LOOK ★</div>
+      </div>
+    </div>
+
+    <div class="panel" id="schedule-section">
+      <div class="panel-titlebar"><span>🕗 HORARIO</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="panel-body">
+        <ul class="schedule-list">
+          <li><span class="sch-time">20:00</span><span class="sch-event">Llegada &amp; welcome drinks 🍹</span></li>
+          <li><span class="sch-time">20:30</span><span class="sch-event">Juego &amp; preguntas Y2K ❓</span></li>
+          <li><span class="sch-time">21:00</span><span class="sch-event">Cena &amp; socializar 🍕</span></li>
+          <li><span class="sch-time">22:00</span><span class="sch-event">Música &amp; baile 🎶</span></li>
+          <li><span class="sch-time">24:00</span><span class="sch-event">Fin del evento (o no 👀)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-titlebar"><span>📋 UPDATES</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="panel-body">
+        <ul class="update-log">
+          <li><span class="upd-date">10/05/26</span><span>✦ Web creada!</span></li>
+          <li><span class="upd-date">10/05/26</span><span>✦ Playlist añadida</span></li>
+          <li><span class="upd-date">10/05/26</span><span>✦ Invitados online</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <div class="panel" id="countdown-section">
+      <div class="panel-titlebar"><span>⏳ COUNTDOWN TO THE PARTY ⏳</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="panel-body">
+        <div style="font-size:16px; color:var(--silver); letter-spacing:3px;">FALTAN...</div>
+        <div class="countdown-grid">
+          <div class="cd-block"><span class="cd-num" id="cd-days">00</span><span class="cd-label">DÍAS</span></div>
+          <div class="cd-block"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">HORAS</span></div>
+          <div class="cd-block"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">MINS</span></div>
+          <div class="cd-block"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">SEGS</span></div>
+        </div>
+        <div id="countdown-done">✦ ¡LA FIESTA HA EMPEZADO! ✦</div>
+      </div>
+    </div>
+
+    <div class="panel" id="spotify-section">
+      <div class="panel-titlebar"><span>🎵 PLAYLIST DE LA NOCHE 🎵</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="panel-body">
+        <iframe src="https://open.spotify.com/embed/playlist/3ZyqroWYu69kXI987oHvva?utm_source=generator&theme=0"
+          width="100%" height="380" frameborder="0"
+          allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="panel" id="gallery-section">
+      <div class="panel-titlebar"><span>📸 FOTOS DE LA FIESTA DEL AÑO PASADO</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="panel-body">
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="https://www.shutterstock.com/editorial/image-editorial/MazdA744O4T1E311MzY3/david-beckham-versace-party-2000-440nw-306816ac.jpg" alt="" loading="lazy"></div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="https://www.hollywoodreporter.com/wp-content/uploads/2015/03/bieber.jpg?w=2000&h=1126&crop=1" alt="" loading="lazy"></div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyFQfiQQOJROAqyj5hn1aPQA_of243PIe3cw&s" alt="" loading="lazy"></div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQMYYVrpBjWNnh_4iX6amqkNkpORQ8YYoHcg&s" alt="" loading="lazy"></div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="https://www.nme.com/wp-content/uploads/2017/01/2017_skins_e4_240117.jpg" alt="" loading="lazy"></div>
+          <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVEM6vhqdyBN-h1QLfkcUZz2FVUCOEqVklnA&s" alt="" loading="lazy"></div>
+        </div>
+        <div style="text-align:center; margin-top:8px; font-size:15px; color:var(--silver); letter-spacing:2px;">✦ LAS FOTOS DEL EVENTO SE SUBIRÁN AQUÍ ✦</div>
+      </div>
+    </div>
+
+    <div class="panel" id="guestlist-section">
+      <div class="panel-titlebar"><span>🥂 LISTA DE INVITADOS</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="panel-body">
+        <div style="max-height: 200px; overflow-y: scroll; display: block;">
+          <table class="guest-table">
+            <thead style="position: sticky; top: 0; background: black;"><tr><th>#</th><th>NOMBRE</th><th>BEBIDA 🍹</th><th>CONFIRMADO</th></tr></thead>
+            <tbody id="guestBody" style="max-height: 200px; overflow-y: auto;">
+              <tr><td>01</td><td><input type="text" value="Carol (la cumpleañera 👑)"></td><td><input type="text" value="Indias melón con limón"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>02</td><td><input type="text" value="Bairon"></td><td><input type="text" value="Roncola"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>03</td><td><input type="text" value="Caler"></td><td><input type="text" value="Roncola"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>04</td><td><input type="text" value="Daay"></td><td><input type="text" value="Indias melón con limón"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>05</td><td><input type="text" value="Mar"></td><td><input type="text" value="Awa"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>06</td><td><input type="text" value="Lapu El Grande"></td><td><input type="text" value="CERVEZA"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>07</td><td><input type="text" value="Lucía"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>08</td><td><input type="text" value="Sergio"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>09</td><td><input type="text" value="Paula"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>10</td><td><input type="text" value="Rulas"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>11</td><td><input type="text" value="Julio"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>12</td><td><input type="text" value="Raúl hacker"></td><td><input type="text" value="Vino tinto"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>13</td><td><input type="text" value="Raúl running"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>14</td><td><input type="text" value="Nico"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>15</td><td><input type="text" value="Mario Santos"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>16</td><td><input type="text" value="María Bradsaw"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>17</td><td><input type="text" value="Big"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>18</td><td><input type="text" value="Marta"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>19</td><td><input type="text" value="Leire"></td><td><input type="text" value="Gin Sprite"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>20</td><td><input type="text" value="Martin Self Indulgence"></td><td><input type="text" value="Cerveza"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>21</td><td><input type="text" value="Anebian"></td><td><input type="text" value="Gintonic"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>22</td><td><input type="text" value="Marcela"></td><td><input type="text" value="Gin Sprite"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>23</td><td><input type="text" value="Leonidas"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>24</td><td><input type="text" value="Esti"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>25</td><td><input type="text" value="Edi"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>26</td><td><input type="text" value="Edi's gf"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>27</td><td><input type="text" value="Iris"></td><td><input type="text" value="Indias melón con limón"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>28</td><td><input type="text" value="Kaikou92"></td><td><input type="text" value="Gintonic"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>29</td><td><input type="text" value="Tarka"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>30</td><td><input type="text" value="Oriana"></td><td><input type="text" value="Awa"></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>31</td><td><input type="text" value="Anndrea"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+              <tr><td>32</td><td><input type="text" value="Alberto"></td><td><input type="text" value="Bebida..."></td><td><span class="confirmed-badge yes">✓ SÍ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="guestbook-section">
+      <div class="panel-titlebar"><span>💌 GUESTBOOK — DEJA TU MENSAJE</span><div class="win-btns"><span>_</span><span>□</span><span>×</span></div></div>
+      <div class="panel-body">
+        <div class="guestbook-entries" id="gb-entries">
+          <div class="gb-entry">
+            <div class="gb-name">★ Carol</div>
+            <div class="gb-msg">¡Bienvenidas a mi web de cumple! No faltéis que os quiero 🎀✨</div>
+            <div class="gb-date">10/05/2026</div>
+          </div>
+        </div>
+        <div class="gb-form">
+          <input type="text" id="gb-name" placeholder="Tu nombre..." maxlength="40">
+          <textarea id="gb-msg" rows="3" placeholder="Deja tu mensaje aquí... ✦" maxlength="300"></textarea>
+          <button onclick="submitGB()">★ ENVIAR MENSAJE ★</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <div>Copyright © 2026 Carol's Y2K Party ✦ Made with 💖 &amp; glitter</div>
+  <div style="margin-top:4px; font-size:13px;">
+    <a href="https://open.spotify.com/playlist/3ZyqroWYu69kXI987oHvva" target="_blank">✦ Spotify</a>
+    &nbsp;·&nbsp;
+    <a href="https://maps.google.com/?q=C.+del+Pino,+1,+Casco+Antiguo,+50003+Zaragoza" target="_blank">✦ Maps</a>
+  </div>
+</footer>
+
+<script>
+// FLOATING STARS
+const sc = document.getElementById('stars-container');
+['✦','★','✧','✩','✪','♥','✿','❋','✽','🌸'].forEach(() => {
+  const sym = ['✦','★','✧','✩','✪','♥','✿','❋','✽'];
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    s.textContent = sym[Math.floor(Math.random() * sym.length)];
+    s.style.cssText = `left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-duration:${10+Math.random()*22}s;animation-delay:${Math.random()*18}s;font-size:${10+Math.random()*12}px;opacity:${0.2+Math.random()*0.4}`;
+    sc.appendChild(s);
+  }
+});
+
+// COUNTDOWN — 30 mayo 2026 a las 20:00
+function updateCountdown() {
+  const target = new Date(2026, 4, 30, 20, 0, 0); // 4 = mayo (0-indexed)
+  const diff = target - new Date();
+  if (diff <= 0) {
+    document.querySelector('.countdown-grid').style.display = 'none';
+    document.getElementById('countdown-done').style.display = 'block';
+    return;
+  }
+  document.getElementById('cd-days').textContent  = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+
+// LIGHTBOX
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('active');
+}
+document.getElementById('lightbox-close').onclick = () => document.getElementById('lightbox').classList.remove('active');
+document.getElementById('lightbox').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('active'); };
+
+
+
+// GUESTBOOK
+(() => {
+  const API_KEY  = "346e9459-7690-4fcf-8874-4801fb0cbaf1";
+  const BASE_URL = "https://api.jsonstorage.net/v1/json/e5adf1ec-6105-4663-9031-1a7275e7afeb/5944749b-91b3-40c8-8075-cd67274dc907";
+  const url = () => `${BASE_URL}?apiKey=${API_KEY}`;
+
+  const escapeHtml = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+  const buildEntry = ({ author, message, created_at }) => {
+    const d = new Date(created_at);
+    const date = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    const el = document.createElement('div');
+    el.className = 'gb-entry';
+    el.innerHTML = `<div class="gb-name">★ ${escapeHtml(author)}</div><div class="gb-msg">${escapeHtml(message)}</div><div class="gb-date">${date}</div>`;
+    return el;
+  };
+
+  const getMessages = async () => {
+    const res = await fetch(url());
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  };
+
+  const init = async () => {
+    try {
+      const messages = await getMessages();
+      const c = document.getElementById('gb-entries');
+      messages.slice().reverse().forEach(m => c.insertBefore(buildEntry(m), c.firstChild));
+    } catch {}
+  };
+
+  window.submitGB = async () => {
+    const n = document.getElementById('gb-name').value.trim();
+    const m = document.getElementById('gb-msg').value.trim();
+    if (!n || !m) { alert('¡Pon tu nombre y un mensaje! 💕'); return; }
+
+    try {
+      const messages = await getMessages();
+      const entry = { created_at: new Date().toISOString(), author: n, message: m };
+      messages.push(entry);
+
+      const res = await fetch(url(), {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(messages)
+      });
+
+      if (!res.ok) { alert('Error al guardar 😢'); return; }
+
+      const c = document.getElementById('gb-entries');
+      c.insertBefore(buildEntry(entry), c.firstChild);
+      document.getElementById('gb-name').value = '';
+      document.getElementById('gb-msg').value  = '';
+    } catch { alert('Error al guardar 😢'); }
+  };
+
+  init();
+})();
+
+// SPARKLE
+document.addEventListener('click', e => {
+  const sp = document.createElement('span');
+  sp.className = 'sparkle-pop';
+  sp.textContent = ['✦','★','✧','✩','💖','✨','🌸'][Math.floor(Math.random()*7)];
+  sp.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`;
+  document.body.appendChild(sp);
+  setTimeout(() => sp.remove(), 800);
+});
+</script>
+
+</body>
+</html>
